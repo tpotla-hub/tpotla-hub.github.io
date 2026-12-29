@@ -1,0 +1,32 @@
+# Installed packages and build output
+node_modules
+dist
+*.log
+*.tsbuildinfo
+
+# Secrets and private settings
+.env*
+*.local
+*.pem
+*.key
+.claude
+
+# Personal documents. The only one allowed is the resume the site shows.
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+!src/content/resume/*.pdf
+
+# Original photos, which can hold the place they were taken. Only the web copies are allowed.
+/*.jpg
+/*.jpeg
+/*.png
+*.heic
+*.HEIC
+
+# Computer and editor files
+.DS_Store
+.vscode
+.idea

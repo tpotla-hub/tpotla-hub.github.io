@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+/* ---------- Colors: every color on the site is here, light mode first, then dark ---------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-paper: #fafaf8; /* page background */
+  --color-card: #ffffff; /* cards */
+  --color-line: #dcdcd7; /* borders */
+  --color-ink: #161615; /* main text */
+  --color-muted: #5b5b57; /* secondary text */
+
+  --color-accent: #7a1f3d; /* links, active menu item, attacks in the Cerberus story */
+  --color-button: #7a1f3d; /* Resume button, always with white text */
+  --color-button-hover: #5e152d;
+  --color-white: #ffffff;
+
+  /* Roles: strong color, then its pale tint. The tints are also section backgrounds:
+     Software behind Experience, Full-stack behind About me, AI behind Contact. */
+  --color-ai: #7a1f3d;
+  --color-ai-tint: #f7ecef;
+  --color-software: #1f5f5b;
+  --color-software-tint: #e8f1f0;
+  --color-fullstack: #8a5a00;
+  --color-fullstack-tint: #faf2e1;
+}
+
+[data-theme='dark'] {
+  --color-paper: #141413;
+  --color-card: #1d1d1b;
+  --color-line: #3a3a37;
+  --color-ink: #f2f1ec;
+  --color-muted: #b5b3ab;
+
+  --color-accent: #e39ab0;
+  --color-button: #9b3152;
+  --color-button-hover: #842945;
+
+  --color-ai: #e39ab0;
+  --color-ai-tint: #332027;
+  --color-software: #7cc4bc;
+  --color-software-tint: #1a2e2c;
+  --color-fullstack: #e0b469;
+  --color-fullstack-tint: #332917;
+}
+
+/* ---------- Fonts and motion ---------- */
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'Commit Mono', ui-monospace, monospace;
+
+  --animate-appear: appear 200ms backwards;
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-[-0.03em] text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  a,
+  button {
+    @apply cursor-pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-button);
+    color: var(--color-white);
+  }
+  /* Set for a moment by ThemeSwitch, so the whole page changes at once */
+  [data-switching] * {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility page {
+  @apply mx-auto max-w-[78rem] px-5 sm:px-8 lg:px-12;
+}
+
+@utility button {
+  @apply inline-flex min-h-12 items-center rounded-[4px] border px-6 font-medium transition-colors duration-150;
+}
+
+@utility text-link {
+  @apply font-medium text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+}
